@@ -15,7 +15,6 @@ from Systems.NV import nv_interface
 from test_generator import CombinatorialTestGenerator, BoundedTestGenerator, RandomTestGenerator
 from utils import filter_optional
 
-
 """
 Read a system from a string
 """
@@ -97,7 +96,7 @@ def run_single_test(args):
     """
     sys = system_from_string[args.system]
     gp, adj = gns3_interface.init_gns_from_files(args.path)
-    rt_comparator.run_comparison(get_dir(args.path), gp, adj, sys)
+    #rt_comparator.run_comparison(get_dir(args.path), gp, adj, sys)
 
 
 def get_config_features(args):
@@ -363,4 +362,8 @@ def main():
 
 
 if __name__ == '__main__':
+    import debugpy
+    debugpy.listen(("0.0.0.0", 5678))
+    print("Waiting for client to attach...")
+    debugpy.wait_for_client()
     main()
