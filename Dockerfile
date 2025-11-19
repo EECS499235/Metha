@@ -1,6 +1,7 @@
 FROM ubuntu:20.04
 
-WORKDIR /root
+RUN mkdir -p /root/
+WORKDIR /root/metha
 
 ENV TZ=Americas/New_York
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
